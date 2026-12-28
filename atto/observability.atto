@@ -1,0 +1,33 @@
+// atto-observability: Atto contract fixture — NOT_EXECUTED.
+//
+// The org language policy (README.md) names Rust and Atto as the only
+// implementation and testing languages. tests/model.rs carries the Rust
+// contract model; this file mirrors the same rules in Atto. The Atto
+// backend for this repo has not been verified yet, so every case here is
+// NOT_EXECUTED until a backend lands and this file actually runs. Skipped
+// cases never count as passing.
+use namespace observability;
+
+// Positive: a metric carries its identity. A sample without a name and
+// labels is not a metric — it is noise.
+pub fnc valid_metric(int has_name, int has_labels) -> bool {
+  return has_name == 1 && has_labels == 1;
+}
+
+// Negative: counters never decrease. A counter reset is a new series,
+// never a backward step on the old one.
+pub fnc counter_monotonic(int previous, int next) -> bool {
+  return next >= previous;
+}
+
+// Positive: a trace span has a parent or is a root — never orphaned in
+// between. The span tree is well-formed.
+pub fnc span_wellformed(int has_parent_or_is_root) -> bool {
+  return has_parent_or_is_root == 1;
+}
+
+// Negative: unbounded cardinality is rejected. A label value with too
+// many distinct values is capped, not expanded forever.
+pub fnc cardinality_capped(int distinct_values, int cap) -> bool {
+  return distinct_values <= cap;
+}
