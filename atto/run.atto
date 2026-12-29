@@ -1,0 +1,41 @@
+import valid_metric from "./observability.atto";
+import counter_monotonic from "./observability.atto";
+import span_wellformed from "./observability.atto";
+import cardinality_capped from "./observability.atto";
+
+pub fnc b1(): int {
+  if valid_metric(1, 1) { return 1; }
+  return 0;
+}
+pub fnc b2(): int {
+  if valid_metric(0, 1) { return 0; }
+  return 2;
+}
+pub fnc b3(): int {
+  if counter_monotonic(2, 3) { return 4; }
+  return 0;
+}
+pub fnc b4(): int {
+  if counter_monotonic(3, 2) { return 0; }
+  return 8;
+}
+pub fnc b5(): int {
+  if span_wellformed(1) { return 16; }
+  return 0;
+}
+pub fnc b6(): int {
+  if span_wellformed(0) { return 0; }
+  return 32;
+}
+pub fnc b7(): int {
+  if cardinality_capped(3, 5) { return 64; }
+  return 0;
+}
+pub fnc b8(): int {
+  if cardinality_capped(7, 5) { return 0; }
+  return 128;
+}
+
+pub fnc main(): int {
+  return b1() + b2() + b3() + b4() + b5() + b6() + b7() + b8();
+}
